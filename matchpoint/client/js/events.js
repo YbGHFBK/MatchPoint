@@ -71,7 +71,7 @@
           .map((ev) => {
             const dt = new Date(ev.start_at),
               it = ev.event_type === "hackathon";
-            return `<article class="mp-card catalog-card ${it ? "it" : ""}"><div class="item-line"><time class="date-tile"><b>${dt.getDate()}</b><small>${e(dt.toLocaleString("ru", { month: "short" }))}</small></time>
+            return `<article class="mp-card catalog-card ${it ? "it" : ""}" data-event-id="${e(ev.id)}"><div class="item-line"><time class="date-tile"><b>${dt.getDate()}</b><small>${e(dt.toLocaleString("ru", { month: "short" }))}</small></time>
         <span class="badge ${it ? "badge--it" : "badge--esports"}">${e(types[ev.subtype])}</span></div>
         <h2><a href="?id=${ev.id}">${e(ev.title)}</a></h2><p class="card-meta">${e(ev.discipline_name)} · ${e(ev.location?.city || "Онлайн")} · ${e(EventDetail.status[ev.status])}</p>
         <p>${it ? e((ev.details.tracks || []).join(" · ")) : e(ev.details.format || types[ev.subtype])}</p>
