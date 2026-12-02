@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — MatchPoint</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/arcade.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="arcade-theme">
+  <header class="arcade-header"><div class="arcade-container arcade-header__inner">
+    <a class="arcade-brand mp-wordmark" href="/" aria-label="MatchPoint — главная"><span class="mp-word--match">MATCH</span><span class="mp-word--point">POINT</span></a>
+  </div></header>
+  <main class="auth-page arcade-container"><section class="pixel-box">
+    <h1 class="font-pixel text-gold">Вход</h1>
+    <form id="loginForm" method="post">
+      <label class="arcade-form-group"><span class="arcade-label">Email</span><input class="arcade-input" name="email" type="email" autocomplete="email" maxlength="255" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">Пароль</span><input class="arcade-input" name="password" type="password" autocomplete="current-password" required></label>
+      <p role="alert"></p>
+      <button class="arcade-btn-mint" type="submit">Войти в аккаунт</button>
+    </form>
+    <label class="arcade-form-group"><span class="arcade-label">Быстрый вход для демонстрации</span>
+      <select class="arcade-select" id="demoAccount"><option value="">Выберите демо-профиль</option></select>
+    </label>
+    <a href="/auth/register/">Зарегистрироваться</a>
+  </section></main>
+  <script src="/js/storage.js"></script>
+  <script src="/js/storage-lab.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-page.js"></script>
+</body>
+</html>

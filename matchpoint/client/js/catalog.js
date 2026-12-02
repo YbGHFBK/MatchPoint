@@ -100,7 +100,7 @@ const Hub = (function () {
     };
     burgerBtn?.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
     backdrop?.addEventListener("click", () => setDrawer(false));
-    window.MPAuth.bindAccountButtons(() => window.MPAuth.openLoginModal(() => location.reload()), () => setDrawer(false));
+    window.MPAuth.bindAccountButtons(() => setDrawer(false));
     document.getElementById("theme").onclick = () => {
       const next = storage.toggleTheme();
       const btn = document.getElementById("theme");

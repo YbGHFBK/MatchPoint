@@ -391,7 +391,7 @@
           <h3>Войдите в аккаунт, чтобы смотреть анкеты</h3>
           <button type="button" class="arcade-btn-mint" id="deckLoginBtn">Войти</button>
         </div>`;
-      document.getElementById("deckLoginBtn").onclick = () => window.MPAuth.openLoginModal();
+      document.getElementById("deckLoginBtn").onclick = () => window.MPAuth.goToLogin();
       return;
     }
 
@@ -930,7 +930,7 @@
       const viewer = window.MPStorage.getUser();
       if (!viewer || viewer.role === "guest") {
         showToast("🔒 Публикация вакансий доступна капитанам. Войдите через кнопку в шапке!");
-        window.MPAuth.openLoginModal();
+        window.MPAuth.goToLogin();
         return;
       }
       if (viewer.role !== "captain") {
@@ -1072,7 +1072,7 @@
 
     // Кнопка #btnReport удалена: жалоба теперь только через «!» на карточке (.js-card-report-btn)
 
-    window.MPAuth.bindAccountButtons(() => window.MPAuth.openLoginModal(), () => setBurgerOpen(false));
+    window.MPAuth.bindAccountButtons(() => setBurgerOpen(false));
 
     document.querySelectorAll("[data-right-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {

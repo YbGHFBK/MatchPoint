@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — MatchPoint</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/arcade.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="arcade-theme">
+  <header class="arcade-header"><div class="arcade-container arcade-header__inner">
+    <a class="arcade-brand mp-wordmark" href="/" aria-label="MatchPoint — главная"><span class="mp-word--match">MATCH</span><span class="mp-word--point">POINT</span></a>
+  </div></header>
+  <main class="auth-page arcade-container"><section class="pixel-box">
+    <h1 class="font-pixel text-gold">Регистрация</h1>
+    <form id="registerForm" method="post">
+      <div class="arcade-form-row">
+      <label class="arcade-form-group"><span class="arcade-label">Логин (никнейм)</span><input class="arcade-input" name="nickname" type="text" autocomplete="username" minlength="3" maxlength="100" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">Email</span><input class="arcade-input" name="email" type="email" autocomplete="email" maxlength="255" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">ФИО</span><input class="arcade-input" name="fullname" type="text" autocomplete="name" maxlength="160" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">Дата рождения</span><input class="arcade-input" name="birthdate" type="date" autocomplete="bday" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">Пароль</span><input class="arcade-input" name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="arcade-form-group"><span class="arcade-label">Подтверждение пароля</span><input class="arcade-input" name="confirmPassword" type="password" autocomplete="new-password" required></label>
+      </div>
+      <fieldset><legend class="arcade-label">Пол</legend>
+        <label><input type="radio" name="gender" value="Мужской" required> Мужской</label>
+        <label><input type="radio" name="gender" value="Женский" required> Женский</label>
+      </fieldset>
+      <fieldset><legend class="arcade-label">Игровые интересы</legend>
+        <label><input type="checkbox" name="interests" value="RPG"> RPG / Сюжетные</label>
+        <label><input type="checkbox" name="interests" value="Shooters"> Шутеры / FPS</label>
+        <label><input type="checkbox" name="interests" value="Strategies"> Стратегии</label>
+        <label><input type="checkbox" name="interests" value="Indie"> Инди-игры</label>
+        <label><input type="checkbox" name="interests" value="CyberSport"> Киберспорт</label>
+      </fieldset>
+      <label class="arcade-form-group"><span class="arcade-label">Страна</span>
+        <select name="country" class="arcade-select" required><option value="">Выберите страну</option><option>Беларусь</option><option>Россия</option><option>Казахстан</option><option>Другая</option></select>
+      </label>
+      <label class="arcade-form-group"><span class="arcade-label">О себе</span><textarea name="about" class="arcade-input" rows="3" maxlength="2000" required></textarea></label>
+      <p role="alert"></p>
+      <button type="submit" class="arcade-btn-mint">Зарегистрироваться</button>
+      <button type="reset" class="arcade-btn">Сбросить</button>
+    </form>
+    <a href="/auth/login/">Уже есть аккаунт? Войти</a>
+  </section></main>
+  <script src="/js/storage.js"></script>
+  <script src="/js/storage-lab.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-page.js"></script>
+</body>
+</html>

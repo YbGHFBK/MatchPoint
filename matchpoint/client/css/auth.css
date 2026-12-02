@@ -1,0 +1,9 @@
+.auth-page { max-width: 700px; margin: 28px auto; }
+.auth-page > section { padding: clamp(16px, 4vw, 36px); }
+.auth-page h1 { font-size: clamp(1rem, 3vw, 1.5rem); line-height: 1.6; overflow-wrap: anywhere; }
+.auth-page label.arcade-form-group { display: block; min-width: 0; }
+.auth-page fieldset { margin: 0 0 14px; padding: 10px; border: 2px solid var(--border-dark); }
+.auth-page fieldset label { display: inline-block; padding: 4px; }
+.auth-page form { margin-bottom: 20px; }
+.auth-page [role="alert"] { color: var(--accent-coral); }
+.auth-page input, .auth-page select, .auth-page textarea { accent-color: var(--accent-mint); }

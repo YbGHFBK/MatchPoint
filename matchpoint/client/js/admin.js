@@ -487,7 +487,7 @@
       backdrop?.classList.toggle("is-open", open);
       burgerBtn?.setAttribute("aria-expanded", String(open));
     };
-    window.MPAuth.bindAccountButtons(() => window.MPAuth.openLoginModal(refreshAll), () => toggleDrawer(false));
+    window.MPAuth.bindAccountButtons(() => toggleDrawer(false));
     burgerBtn?.addEventListener("click", () => toggleDrawer(!drawer.classList.contains("is-open")));
     backdrop?.addEventListener("click", () => toggleDrawer(false));
 

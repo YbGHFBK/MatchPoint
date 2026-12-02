@@ -1227,9 +1227,9 @@
       }
     },
 
-    async register({ email, password, nickname }) {
+    async register({ email, password, nickname, registration }) {
       try {
-        const res = await this.post("/api/auth/register", { email, password, nickname });
+        const res = await this.post("/api/auth/register", { email, password, nickname, registration });
         if (global.MPStorage && res.token && res.user) {
           global.MPStorage.setAuthSession(res.token, res.user);
         }

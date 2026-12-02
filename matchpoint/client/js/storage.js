@@ -309,6 +309,7 @@
     },
 
     clearAuth() {
+      session.removeItem("mp_registration_welcome");
       this.clearViewedCards();
       local.removeItem(KEYS.TOKEN);
       local.removeItem(KEYS.LEGACY_TOKEN);

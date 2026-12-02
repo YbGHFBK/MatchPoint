@@ -16,7 +16,7 @@ function signToken(user) {
 
 // POST /api/auth/register
 router.post('/register', async (req, res, next) => {
-  const { email, password, nickname } = req.body;
+  const { email, password, nickname, registration } = req.body;
 
   if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' ||
       !password || typeof nickname !== 'string' || !nickname.trim()) {
@@ -28,6 +28,23 @@ router.post('/register', async (req, res, next) => {
 
   if (password.length < 6) {
     return res.status(400).json({ error: 'Пароль должен быть не короче 6 символов' });
+  }
+
+  if (registration !== undefined) {
+    const fields = registration || {};
+    const birth = new Date(fields.birthdate + 'T00:00:00Z');
+    const interests = ['RPG', 'Shooters', 'Strategies', 'Indie', 'CyberSport'];
+    if (nickname.trim().length < 3 || typeof fields.fullname !== 'string' ||
+        !fields.fullname.trim() || fields.fullname.length > 160 ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(fields.birthdate) || !Number.isFinite(birth.getTime()) ||
+        birth.toISOString().slice(0, 10) !== fields.birthdate || birth.getTime() > Date.now() ||
+        !['Мужской', 'Женский'].includes(fields.gender) ||
+        !['Беларусь', 'Россия', 'Казахстан', 'Другая'].includes(fields.country) ||
+        !Array.isArray(fields.interests) || !fields.interests.length ||
+        fields.interests.length > interests.length || !fields.interests.every(i => interests.includes(i)) ||
+        typeof fields.about !== 'string' || !fields.about.trim() || fields.about.length > 2000) {
+      return res.status(400).json({ error: 'Проверьте данные регистрационной анкеты' });
+    }
   }
 
   let client;
@@ -47,10 +64,19 @@ router.post('/register', async (req, res, next) => {
     const avatarUrl = `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(nickname.trim())}`;
 
     await client.query(
-      `INSERT INTO profiles (user_id, nickname, avatar_url)
-       VALUES ($1, $2, $3)`,
-      [user.id, nickname.trim(), avatarUrl]
+      `INSERT INTO profiles (user_id, nickname, avatar_url, bio)
+       VALUES ($1, $2, $3, $4)`,
+      [user.id, nickname.trim(), avatarUrl, registration?.about.trim() ?? null]
     );
+
+    if (registration) {
+      const { fullname, birthdate, gender, interests, country } = registration;
+      await client.query(
+        `INSERT INTO registration_details (user_id, fullname, birthdate, gender, interests, country)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [user.id, fullname.trim(), birthdate, gender, interests, country]
+      );
+    }
 
     const token = signToken(user);
     await client.query('COMMIT');

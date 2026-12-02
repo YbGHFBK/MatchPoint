@@ -122,7 +122,7 @@
     burgerBtn?.addEventListener("click", () => toggleDrawer(!drawer.classList.contains("is-open")));
     backdrop?.addEventListener("click", () => toggleDrawer(false));
 
-    window.MPAuth.bindAccountButtons(() => window.MPAuth.openLoginModal(() => location.assign("profile.html")), () => toggleDrawer(false));
+    window.MPAuth.bindAccountButtons(() => toggleDrawer(false));
 
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
       btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
