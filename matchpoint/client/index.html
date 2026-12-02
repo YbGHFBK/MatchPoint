@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/arcade.css">
   <style>
-    .arcade-nav { display: grid; grid-auto-flow: column; }
     .arcade-filters-bar { margin-top: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; border-color: var(--mode-accent); }
     .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 2px solid var(--border-dark); }
     .mode-buttons, .arcade-filters-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -112,13 +111,12 @@
     .demo-accounts-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     .mobile-view-tabs { display: none; gap: 6px; margin-top: 12px; }
-    .mobile-tab-btn { font-family: 'Press Start 2P', monospace; font-size: 0.54rem; padding: 9px 6px; background: var(--bg-panel); color: var(--text-main); border: 2px solid var(--border-bright); cursor: pointer; }
+    .mobile-tab-btn { flex: 1; font-family: 'Press Start 2P', monospace; font-size: 0.54rem; padding: 9px 6px; background: var(--bg-panel); color: var(--text-main); border: 2px solid var(--border-bright); cursor: pointer; }
     .mobile-tab-btn.is-active { border-color: var(--mode-accent); color: var(--mode-accent); }
 
-    @media (max-width: 767px) {
-      .swipe-arena { display: flex; flex-direction: column; align-items: stretch; }
+    @media (max-width: 1023px) {
+      .swipe-arena { grid-template-columns: 1fr; }
       .mobile-view-tabs { display: flex; }
-      .mobile-tab-btn { flex: 1; }
       #swipeLayout[data-mobile-view="swipe"] #filtersPanel,
       #swipeLayout[data-mobile-view="swipe"] #matchesPanel { display: none; }
       #swipeLayout[data-mobile-view="filters"] .deck-stage,
