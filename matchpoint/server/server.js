@@ -42,6 +42,7 @@ app.get('/api/dictionaries', async (req, res, next) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/friends', require('./routes/friends'));
 app.use('/api/swipes', swipesRoutes);
 app.use('/api/teams', teamsRoutes);
 app.use('/api/events', eventsRoutes);

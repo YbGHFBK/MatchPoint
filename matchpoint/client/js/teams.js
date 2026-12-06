@@ -83,10 +83,10 @@
       m,
       action,
       label,
-    ) => `<div class="member item-line"><span><strong>${e(m.nickname)}</strong><br><small class="muted">${m.user_id === t.captain_id ? "Капитан" : e(m.role_name || "Участник")}</small></span>
+    ) => `<div class="member item-line"><span><strong>${MPAuth.profileLink(m.user_id, m.nickname)}</strong><br><small class="muted">${m.user_id === t.captain_id ? "Капитан" : e(m.role_name || "Участник")}</small></span>
       ${action ? `<form data-action="${action}" data-user="${m.user_id}"><button class="btn btn--ghost btn--sm">${label}</button></form>` : ""}</div>`;
     root.innerHTML = `<a class="back" href="teams.html">← Все команды</a><div class="catalog-header"><h1>${e(t.name)}</h1><span class="badge badge--team">${e(t.discipline_name)}</span></div>
-      <div class="catalog-layout"><div class="stack"><section class="mp-card"><h2>О команде</h2><p>${e(t.description || "Описание пока не добавлено.")}</p><span class="muted">Капитан · ${e(t.captain_nickname)}</span></section>
+      <div class="catalog-layout"><div class="stack"><section class="mp-card"><h2>О команде</h2><p>${e(t.description || "Описание пока не добавлено.")}</p><span class="muted">Капитан · ${MPAuth.profileLink(t.captain_id, t.captain_nickname)}</span></section>
       <section class="mp-card"><h2>Состав · ${t.members.length}</h2>${t.members.map((m) => member(m, owner && m.user_id !== t.captain_id ? "kick" : null, "Исключить")).join("")}</section>
       ${owner ? `<section class="mp-card"><h2>Заявки · ${applications.length}</h2>${applications.map((m) => member(m, "accept", "Принять")).join("") || "<p>Ожидающих заявок нет.</p>"}</section>` : ""}</div>
       <aside class="stack"><section class="mp-card"><h2>Вакансия</h2><p>${e(t.looking_for_role_name || "Набор закрыт")}</p>

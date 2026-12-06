@@ -638,7 +638,8 @@
             <a href="index.html" class="arcade-nav__link">СВАЙПЫ</a>
             <a href="events.html" class="arcade-nav__link">ИВЕНТЫ</a>
             <a href="teams.html" class="arcade-nav__link">КОМАНДЫ</a>
-            <a href="admin.html" class="arcade-nav__link">АДМИН</a>
+            <a href="friends.html" class="arcade-nav__link" data-friends-nav hidden>ДРУЗЬЯ</a>
+            <a href="admin.html" data-admin-nav hidden class="arcade-nav__link">АДМИН</a>
           </nav>
         </div>
 
@@ -682,7 +683,8 @@
       <a href="index.html" class="arcade-nav__link">СВАЙПЫ</a>
       <a href="events.html" class="arcade-nav__link">ИВЕНТЫ</a>
       <a href="teams.html" class="arcade-nav__link">КОМАНДЫ</a>
-      <a href="admin.html" class="arcade-nav__link">АДМИН</a>
+      <a href="friends.html" class="arcade-nav__link" data-friends-nav hidden>ДРУЗЬЯ</a>
+      <a href="admin.html" data-admin-nav hidden class="arcade-nav__link">АДМИН</a>
       <div
         style="
           margin-top: auto;
@@ -745,6 +747,7 @@
               >MATCHPOINT PLAYER</span
             >
             <div class="profile-banner__actions">
+              <button type="button" class="arcade-btn-mint arcade-btn--xs" id="friendAction" hidden>Добавить в друзья</button>
               <button
                 type="button"
                 class="arcade-btn-gold arcade-btn--xs"

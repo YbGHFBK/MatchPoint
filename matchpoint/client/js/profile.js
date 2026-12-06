@@ -345,7 +345,7 @@
             <div class="review-author">
               <div class="mini-avatar">${initials}</div>
               <div>
-                <strong style="color:#fff;display:block;font-size:0.86rem;">${esc(r.from_nickname)}</strong>
+                <strong style="color:#fff;display:block;font-size:0.86rem;">${MPAuth.profileLink(r.from_user_id, r.from_nickname)}</strong>
                 <span class="text-xs text-muted">${new Date(r.created_at).toLocaleDateString("ru-RU")}</span>
               </div>
             </div>
@@ -372,7 +372,7 @@
             <div class="squad-member__left">
               <div class="mini-avatar">${initials}</div>
               <div style="min-width:0;">
-                <strong style="color:#fff;display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.nickname)}</strong>
+                <strong style="color:#fff;display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${MPAuth.profileLink(t.id, t.nickname)}</strong>
                 <span class="text-xs text-muted">★ ${Number(t.trust_score).toFixed(2)}${t.my_score ? ` • ваша: ${t.my_score}★` : ""}</span>
               </div>
             </div>
@@ -417,6 +417,7 @@
       state.currentProfile = profile;
 
       renderHero(profile, isOwn);
+      refreshFriendAction(profile, isOwn);
       renderDisciplines(profile, isOwn);
       if (isOwn) {
         fillEditForm(profile);
@@ -427,6 +428,36 @@
       renderTrustBlock(profile, ratingsData);
     } catch (err) {
       showToast(err.message || "Не удалось загрузить профиль");
+    }
+  }
+
+  async function refreshFriendAction(profile, isOwn) {
+    const button = document.getElementById("friendAction");
+    button.hidden = true;
+    if (isOwn || profile.role === "guest" || !MPStorage.isAuthenticated()) return;
+    try {
+      const url = "/api/friends/" + profile.id;
+      const { status } = await MPApi.get(url);
+      if (state.currentProfile !== profile) return;
+      const labels = { none: "Добавить в друзья", incoming: "Ответить на заявку", outgoing: "Заявка отправлена", friends: "Уже в друзьях" };
+      button.textContent = labels[status];
+      button.hidden = false;
+      button.disabled = false;
+      button.onclick = async () => {
+        if (status !== "none") {
+          location.assign("friends.html");
+          return;
+        }
+        button.disabled = true;
+        try {
+          await MPApi.post(url);
+        } catch (err) {
+          showToast(err.message);
+        }
+        if (state.currentProfile === profile) await refreshFriendAction(profile, false);
+      };
+    } catch (err) {
+      showToast(err.message);
     }
   }
 

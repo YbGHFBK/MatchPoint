@@ -271,6 +271,7 @@ router.get('/:id/bracket', async (req, res, next) => {
     if (!event.rowCount) return res.status(404).json({ error: 'Ивент не найден' });
     tournament(event.rows[0]);
     const { rows } = await db.query(`SELECT m.id,m.round,m.participant1_id,m.participant2_id,m.score,m.status,m.winner_id,
+      a.user_id AS participant1_user_id, b.user_id AS participant2_user_id,
       COALESCE(t1.name,p1.nickname) AS participant1_name, COALESCE(t2.name,p2.nickname) AS participant2_name,
       CASE WHEN m.proof_url LIKE 'data:%' THEN '/api/events/'||m.event_id||'/matches/'||m.id||'/proof'
            ELSE m.proof_url END AS proof_url

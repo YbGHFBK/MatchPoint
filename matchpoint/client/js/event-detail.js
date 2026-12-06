@@ -50,9 +50,11 @@ const EventDetail = (function () {
                   active &&
                   m.status === "scheduled" &&
                   mine.some((r) => [m.participant1_id, m.participant2_id].includes(r.id));
-                const winner = m.winner_id === m.participant1_id ? m.participant1_name : m.participant2_name;
-                return `<article class="match stack"><div class="item-line"><strong>${e(m.participant1_name || "—")} / ${e(m.participant2_name || "Без соперника")}</strong><span class="muted">${e(status[m.status])}</span></div>
-        ${m.score ? `<p>Счёт: <b>${e(m.score)}</b></p>` : ""}${m.winner_id ? `<p>Победитель: ${e(winner)}</p>` : ""}
+                const first = MPAuth.profileLink(m.participant1_user_id, m.participant1_name || "—");
+                const second = MPAuth.profileLink(m.participant2_user_id, m.participant2_name || "Без соперника");
+                const winner = m.winner_id === m.participant1_id ? first : second;
+                return `<article class="match stack"><div class="item-line"><strong>${first} / ${second}</strong><span class="muted">${e(status[m.status])}</span></div>
+        ${m.score ? `<p>Счёт: <b>${e(m.score)}</b></p>` : ""}${m.winner_id ? `<p>Победитель: ${winner}</p>` : ""}
         ${m.proof_url && safeURL(m.proof_url) ? `<a href="${safeURL(m.proof_url)}" target="_blank" rel="noopener">Посмотреть скриншот ↗</a>` : ""}
         ${
           canReport
@@ -94,7 +96,7 @@ const EventDetail = (function () {
       <h3>Заявки · ${entries.length}</h3>${
         entries
           .map(
-            (r) => `<details class="member"><summary>${e(r.name)}</summary>
+            (r) => `<details class="member"><summary>${MPAuth.profileLink(r.user_id, r.name)}</summary>
       ${r.mentor ? `<p>Ментор: ${e(r.mentor)}</p>` : ""}
       ${r.repository_url ? `<p><a href="${safeURL(r.repository_url)}" target="_blank" rel="noopener">Репозиторий проекта ↗</a></p>` : ""}
       ${
@@ -138,7 +140,7 @@ const EventDetail = (function () {
       <div class="catalog-header"><h1>${e(ev.title)}</h1><span class="badge ${it ? "badge--it" : "badge--esports"}">${e(types[ev.subtype])}</span></div>
       <div class="catalog-layout"><div class="stack">
       <section class="mp-card"><div class="item-line"><h2>${it ? "О проектном соревновании" : "О мероприятии"}</h2><span class="muted">${e(status[ev.status])}</span></div>
-      <p>${e(ev.description || ev.discipline_name)}</p><p class="card-meta">${e(ev.discipline_name)} · ${e(date(ev.start_at))} · ${e(ev.location?.venue_name || "Онлайн")}</p>
+      <p>${e(ev.description || ev.discipline_name)}</p><p>${MPAuth.profileLink(ev.organizer_id, "Профиль организатора")}</p><p class="card-meta">${e(ev.discipline_name)} · ${e(date(ev.start_at))} · ${e(ev.location?.venue_name || "Онлайн")}</p>
       ${ev.details.theme ? `<p>Тема: ${e(ev.details.theme)}</p>` : ""}
       ${
         it
@@ -162,7 +164,7 @@ const EventDetail = (function () {
         .map(
           (
             r,
-          ) => `<div class="member"><strong>${e(r.name)}</strong><p class="muted">Регистрация подтверждена</p>
+          ) => `<div class="member"><strong>${MPAuth.profileLink(r.user_id, r.name)}</strong><p class="muted">Регистрация подтверждена</p>
       ${r.mentor ? `<p>Ментор: ${e(r.mentor)}</p>` : ""}
       ${
         r.evaluation

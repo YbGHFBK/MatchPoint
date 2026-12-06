@@ -612,3 +612,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   text-transform: uppercase;
   margin-top: 5px;
 }
+[data-admin-nav][hidden], [data-friends-nav][hidden], #friendAction[hidden] { display: none; }
+.player-profile-link { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }

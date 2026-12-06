@@ -489,7 +489,7 @@
 
     const title = isTeam ? card.team.name : `@${card.nickname}`;
     const subtitle = isTeam
-      ? `Капитан @${card.nickname} • Ищем: ${card.team.looking_for_role_name || pd.role_name}`
+      ? `Капитан ${MPAuth.profileLink(card.user_id, "@" + card.nickname)} • Ищем: ${esc(card.team.looking_for_role_name || pd.role_name)}`
       : pds.length > 1
         ? pds.map((d) => `${d.discipline_name} • ${d.role_name || "Универсал"}`).join("  |  ")
         : `${pd.discipline_name || "MatchPoint"} • ${pd.role_name || "Универсал"}`;
@@ -522,8 +522,8 @@
           <div class="card-hero__profile">
             <div class="card-avatar">${avatarInnerHTML(card.avatar_url, isTeam ? card.team.name : card.nickname)}</div>
             <div class="card-identity">
-              <h2>${esc(title)}</h2>
-              <p>${esc(subtitle)}</p>
+              <h2>${isTeam ? esc(title) : MPAuth.profileLink(card.user_id, title)}</h2>
+              <p>${isTeam ? subtitle : esc(subtitle)}</p>
             </div>
           </div>
         </div>
@@ -767,7 +767,7 @@
               ${avatarInnerHTML(p.avatar_url, p.nickname)}
             </div>
             <div class="match-item__info">
-              <b>${esc(p.nickname)}</b>
+              <b>${MPAuth.profileLink(p.user_id, p.nickname)}</b>
               <span>${esc(p.discipline_name || "")} • ${esc(p.role_name || "")} • ★ ${Number(p.trust_score || 5).toFixed(2)}</span>
             </div>
             <button type="button" class="btn btn--primary btn--sm" data-open-chat="${p.user_id}">💬 Чат</button>
@@ -809,7 +809,7 @@
       targetAv.style.background = p.gradient || "linear-gradient(135deg, #16a34a, #15803d)";
     }
 
-    document.getElementById("matchTargetName").textContent = p.nickname || "тиммейт";
+    document.getElementById("matchTargetName").innerHTML = MPAuth.profileLink(p.user_id, p.nickname || "тиммейт");
     document.getElementById("matchTargetMeta").textContent =
       `${p.discipline_name || ""} • ${p.role_name || ""} • Trust ★ ${Number(p.trust_score || 5).toFixed(2)}`;
 
@@ -828,7 +828,7 @@
 
   function openLobbyChat(partner) {
     state.activePartnerForChat = partner;
-    document.getElementById("chatTitle").textContent = `Лобби-чат с ${partner.nickname}`;
+    document.getElementById("chatTitle").innerHTML = `Лобби-чат с ${MPAuth.profileLink(partner.user_id, partner.nickname)}`;
     const cStr = Object.entries(partner.contacts || {}).map(([k, v]) => `${k}: ${v}`).join(" • ");
     document.getElementById("chatSub").textContent = cStr || partner.discipline_name || "";
 
@@ -1054,7 +1054,7 @@
     box.innerHTML = list.map((item) => `
       <div class="history-row">
         <div>
-          <b style="display:block">${esc(item.display_title)}</b>
+          <b style="display:block">${item.team_id ? esc(item.display_title) + " · " + MPAuth.profileLink(item.to_user_id, "Капитан") : MPAuth.profileLink(item.to_user_id, item.display_title)}</b>
           <span style="font-size:0.73rem;color:var(--text-secondary)">${esc(item.discipline_name)} • ${esc(item.created_at)}</span>
         </div>
         ${item.is_like

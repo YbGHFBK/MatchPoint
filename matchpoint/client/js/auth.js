@@ -149,6 +149,10 @@
       .map((id) => document.getElementById(id)).filter(Boolean);
     const refresh = () => {
       const signedIn = global.MPStorage.isAuthenticated();
+      for (const link of document.querySelectorAll("[data-admin-nav]")) {
+        link.hidden = !signedIn || global.MPStorage.getUser().role !== "admin";
+      }
+      for (const link of document.querySelectorAll("[data-friends-nav]")) link.hidden = !signedIn;
       for (const button of buttons) {
         button.textContent = signedIn ? `👤 ${global.MPStorage.getUser().nickname}` : "Войти";
       }
@@ -176,7 +180,19 @@
     });
   }
 
+  function profileLink(id, label) {
+    const valid = Number.isSafeInteger(Number(id)) && Number(id) > 0;
+    const element = document.createElement(valid ? "a" : "span");
+    element.textContent = label;
+    if (valid) {
+      element.href = "profile.html?id=" + Number(id);
+      element.className = "player-profile-link";
+    }
+    return element.outerHTML;
+  }
+
   const MPAuth = {
+    profileLink,
     bindAccountButtons,
 
     /** Программное открытие (например, при попытке действия, требующего входа). */

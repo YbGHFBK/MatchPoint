@@ -181,7 +181,7 @@
               <span class="trust-badge trust-badge--${trustClass(r.target_trust_score)}">★ ${Number(r.target_trust_score).toFixed(2)}</span>
             </div>
             <div class="text-xs text-muted" style="margin-top:4px;">
-              Отправил: <b>${esc(r.reporter_nickname)}</b> • ${new Date(r.created_at).toLocaleString("ru-RU")}
+              Отправил: <b>${MPAuth.profileLink(r.reporter_id, r.reporter_nickname)}</b> • ${new Date(r.created_at).toLocaleString("ru-RU")}
             </div>
           </div>
           <span class="status-pill ${statusPillClass(r.status)}">${esc(r.status)}${r.action_taken ? ` • ${esc(r.action_taken)}` : ""}</span>
@@ -200,7 +200,7 @@
           </div>
         ` : `
           <div class="text-xs text-muted" style="margin-top:8px;">
-            Обработал: ${esc(r.moderator_nickname || "Модератор")} • мера: <b>${esc(r.action_taken || "none")}</b>
+            Обработал: ${MPAuth.profileLink(r.moderator_id, r.moderator_nickname || "Модератор")} • мера: <b>${esc(r.action_taken || "none")}</b>
           </div>
         `}
       </article>
@@ -437,7 +437,7 @@
     tbody.innerHTML = logs.map((l) => `
       <tr>
         <td class="text-xs">${new Date(l.created_at).toLocaleString("ru-RU")}</td>
-        <td><strong>${esc(l.actor_nickname || `User #${l.actor_id}`)}</strong></td>
+        <td><strong>${MPAuth.profileLink(l.actor_id, l.actor_nickname || `User #${l.actor_id}`)}</strong></td>
         <td><span class="badge badge--team">${esc(l.action)}</span></td>
         <td class="text-xs">${esc(l.target_type)} #${l.target_id ?? "—"}</td>
         <td class="text-xs text-mono">${esc(JSON.stringify(l.details || {}))}</td>

@@ -42,12 +42,14 @@ const Hub = (function () {
       ["index", "СВАЙПЫ"],
       ["events", "ИВЕНТЫ"],
       ["teams", "КОМАНДЫ"],
+      ["friends", "ДРУЗЬЯ"],
       ["admin", "АДМИН"],
     ];
     const nav = pages
       .map(([key, label]) => {
         const active = page === key;
-        return `<a class="arcade-nav__link ${active ? "is-active" : ""}" href="${key}.html">${active ? '<span class="cursor-blink text-mint">▶</span> ' : ""}${label}</a>`;
+        const visibility = key === "admin" ? "data-admin-nav hidden" : key === "friends" ? "data-friends-nav hidden" : "";
+        return `<a ${visibility} class="arcade-nav__link ${active ? "is-active" : ""}" href="${key}.html">${active ? '<span class="cursor-blink text-mint">▶</span> ' : ""}${label}</a>`;
       })
       .join("");
     const themeIcon = (storage.getTheme?.() || storage.initTheme()) === "dark" ? "☀️" : "🌙";
@@ -113,6 +115,7 @@ const Hub = (function () {
       if (storage.hasToken()) {
         try {
           Object.assign(user, (await api.getMe()).user);
+          storage.setUser(user);
         } catch (err) {
           if (err.status !== 401) throw err;
           storage.clearAuth();

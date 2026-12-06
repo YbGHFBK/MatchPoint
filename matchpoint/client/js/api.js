@@ -1084,6 +1084,8 @@
             const p2 = state.registrations.find((r) => r.id === m.participant2_id);
             return {
               ...m,
+              participant1_user_id: p1?.user_id,
+              participant2_user_id: p2?.user_id,
               participant1_name: p1 ? formatSeedRegistration(p1, state).name : null,
               participant2_name: p2 ? formatSeedRegistration(p2, state).name : null
             };
